@@ -1,0 +1,36 @@
+mqtt:
+  broker: "tcp://localhost:1883"
+  auto-connect: true
+  client-id: "minecraft-server"
+  clean-session: false
+  automatic-reconnect: true
+  connection-timeout-seconds: 10
+  keep-alive-seconds: 30
+  max-inflight: 20
+  username-env: "MQTTCRAFT_USERNAME"
+  password-env: "MQTTCRAFT_PASSWORD"
+  tls:
+    hostname-verification: true
+    ca-file: ""
+  last-will:
+    enabled: true
+    topic: "minecraft/status"
+    payload: "offline"
+    qos: 1
+    retained: true
+logging:
+  log-payloads: false
+  log-subscription-deliveries: true
+limits:
+  maximum-topic-length: 512
+  maximum-default-payload-bytes: 16384
+  maximum-envelope-bytes: 32768
+  maximum-publishers: 100
+  maximum-subscriptions: 100
+  maximum-command-length: 256
+security:
+  replay-cache-maximum-entries: 10000
+compatibility:
+  legacy-subscriptions-enabled: true
+  legacy-default-max-payload-bytes: 128
+  legacy-default-payload-regex: "^[A-Za-z0-9._:/-]{1,128}$"

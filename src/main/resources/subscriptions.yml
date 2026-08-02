@@ -1,0 +1,13 @@
+external-response:
+  topic: "minecraft/external/response"
+  qos: 1
+  max-payload-bytes: 16384
+  verification:
+    required: true
+    key-id: "external-v1"
+    secret-env: "MQTTCRAFT_EXTERNAL_HMAC_SECRET"
+    maximum-clock-skew-seconds: 30
+    replay-window-seconds: 120
+  handler:
+    type: "command-base64url"
+    command: "externalmqtt"

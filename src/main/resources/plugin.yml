@@ -1,13 +1,29 @@
-name: MqttCraft
-version: '1.0-SNAPSHOT'
-main: org.twentyonez.mqttCraft.MqttCraft
-api-version: '1.21'
-
 name: mqttCraft
-version: 1.0
+version: '2.0.0'
 main: org.twentyonez.mqttCraft.MqttCraft
-api-version: 1.20
+api-version: '1.20'
+description: Secure asynchronous MQTT transport for Bukkit/Paper
 commands:
   mqtt:
-    description: Comandos do plugin MQTT
-    usage: /mqtt <connect|send|sub|unsub|reload>
+    description: Manage mqttCraft
+    usage: /mqtt <connect|disconnect|status|send|publish|sub|unsub|migrate|reload>
+permissions:
+  mqttcraft.admin:
+    default: op
+    children:
+      mqttcraft.connect: true
+      mqttcraft.disconnect: true
+      mqttcraft.status: true
+      mqttcraft.send: true
+      mqttcraft.publish: true
+      mqttcraft.subscribe: true
+      mqttcraft.reload: true
+      mqttcraft.migrate: true
+  mqttcraft.connect: {default: op}
+  mqttcraft.disconnect: {default: op}
+  mqttcraft.status: {default: op}
+  mqttcraft.send: {default: op}
+  mqttcraft.publish: {default: op}
+  mqttcraft.subscribe: {default: op}
+  mqttcraft.reload: {default: op}
+  mqttcraft.migrate: {default: op}

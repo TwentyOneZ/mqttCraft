@@ -1,0 +1,10 @@
+external-request:
+  topic: "minecraft/external/request"
+  qos: 1
+  retained: false
+  max-payload-bytes: 4096
+  input-encoding: "base64url"
+  signing:
+    enabled: true
+    key-id: "external-v1"
+    secret-env: "MQTTCRAFT_EXTERNAL_HMAC_SECRET"
