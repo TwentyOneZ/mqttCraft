@@ -1,21 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
-         http://maven.apache.org/xsd/maven-4.0.0.xsd">
-
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
-
   <groupId>org.twentyonez</groupId>
   <artifactId>mqttCraft</artifactId>
-  <version>1.0-SNAPSHOT</version>
+  <version>2.0.0</version>
   <packaging>jar</packaging>
-
   <name>mqttCraft</name>
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <java.version>17</java.version>
+    <maven.compiler.release>17</maven.compiler.release>
+    <junit.version>5.11.4</junit.version>
   </properties>
 
   <repositories>
@@ -26,51 +22,57 @@
   </repositories>
 
   <dependencies>
-    <!-- Spigot API -->
     <dependency>
-      <groupId>org.spigotmc</groupId>
-      <artifactId>spigot-api</artifactId>
-      <version>1.21.4-R0.1-SNAPSHOT</version>
-      <scope>provided</scope>
+      <groupId>org.spigotmc</groupId><artifactId>spigot-api</artifactId>
+      <version>1.21.4-R0.1-SNAPSHOT</version><scope>provided</scope>
     </dependency>
-
-    <!-- MQTT Client -->
     <dependency>
-      <groupId>org.eclipse.paho</groupId>
-      <artifactId>org.eclipse.paho.client.mqttv3</artifactId>
-      <version>1.2.5</version>
+      <groupId>org.eclipse.paho</groupId><artifactId>org.eclipse.paho.client.mqttv3</artifactId><version>1.2.5</version>
+    </dependency>
+    <dependency>
+      <groupId>com.fasterxml.jackson.core</groupId><artifactId>jackson-databind</artifactId><version>2.18.2</version>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><version>${junit.version}</version><scope>test</scope>
     </dependency>
   </dependencies>
 
   <build>
+    <finalName>mqttCraft-${project.version}</finalName>
     <plugins>
-      <!-- Compilador: garante compatibilidade com Java 17 -->
       <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-compiler-plugin</artifactId>
-        <version>3.10.1</version>
-        <configuration>
-          <release>17</release>
-        </configuration>
+        <groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version>
+        <configuration><release>17</release></configuration>
       </plugin>
-
-      <!-- Empacota dependências no .jar final -->
       <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-shade-plugin</artifactId>
-        <version>3.2.4</version>
-        <executions>
-          <execution>
-            <phase>package</phase>
-            <goals>
-              <goal>shade</goal>
-            </goals>
-            <configuration>
-              <finalName>mqttCraft</finalName>
-              <minimizeJar>false</minimizeJar>
-            </configuration>
-          </execution>
-        </executions>
+        <groupId>org.apache.maven.plugins</groupId><artifactId>maven-surefire-plugin</artifactId><version>3.5.5</version>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId><artifactId>maven-jar-plugin</artifactId><version>3.4.2</version>
+        <configuration><archive><manifestEntries>
+          <Implementation-Title>mqttCraft</Implementation-Title>
+          <Implementation-Version>${project.version}</Implementation-Version>
+          <Build-Java-Version>17</Build-Java-Version>
+        </manifestEntries></archive></configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId><artifactId>maven-shade-plugin</artifactId><version>3.6.0</version>
+        <executions><execution><phase>package</phase><goals><goal>shade</goal></goals><configuration>
+          <createDependencyReducedPom>false</createDependencyReducedPom>
+          <shadedArtifactAttached>false</shadedArtifactAttached>
+          <useDependencyReducedPomInJar>false</useDependencyReducedPomInJar>
+          <outputFile>${project.build.directory}/mqttCraft-${project.version}.jar</outputFile>
+          <relocations>
+            <relocation><pattern>org.eclipse.paho</pattern><shadedPattern>org.twentyonez.mqttCraft.libs.paho</shadedPattern></relocation>
+            <relocation><pattern>com.fasterxml.jackson</pattern><shadedPattern>org.twentyonez.mqttCraft.libs.jackson</shadedPattern></relocation>
+          </relocations>
+          <filters><filter><artifact>*:*</artifact><excludes>
+            <exclude>META-INF/*.SF</exclude><exclude>META-INF/*.DSA</exclude><exclude>META-INF/*.RSA</exclude>
+          </excludes></filter></filters>
+          <transformers>
+            <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
+          </transformers>
+        </configuration></execution></executions>
       </plugin>
     </plugins>
   </build>
